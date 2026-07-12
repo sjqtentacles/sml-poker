@@ -1,0 +1,11 @@
+(* sml-prng is a DEMO-only dependency (deterministic seeded deck shuffle);
+   the library itself is dependency-free. *)
+
+$(SML_LIB)/basis/basis.mlb
+
+../lib/github.com/sjqtentacles/sml-prng/prng.sig
+../lib/github.com/sjqtentacles/sml-prng/prng.sml
+
+../lib/github.com/sjqtentacles/sml-poker/sources.mlb
+
+demo.sml

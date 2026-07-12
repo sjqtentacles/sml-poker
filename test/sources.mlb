@@ -1,0 +1,22 @@
+(* sml-prng/sml-check are TEST-only dependencies: the library itself is
+   dependency-free (see ../lib/.../sml-poker/sources.mlb), and only the
+   property-test section needs them. Include order for the flat Poly/ML
+   `use` model (tools/polybuild): sml-prng -> sml-test (check.sig references
+   Test.test in its toTest bridge) -> sml-check -> our own Harness -> the
+   library under test -> the suite + entry/main shims. *)
+
+$(SML_LIB)/basis/basis.mlb
+
+../lib/github.com/sjqtentacles/sml-prng/prng.sig
+../lib/github.com/sjqtentacles/sml-prng/prng.sml
+../lib/github.com/sjqtentacles/sml-test/test.sig
+../lib/github.com/sjqtentacles/sml-test/test.sml
+../lib/github.com/sjqtentacles/sml-check/check.sig
+../lib/github.com/sjqtentacles/sml-check/check.sml
+
+../lib/github.com/sjqtentacles/sml-poker/sources.mlb
+
+harness.sml
+test.sml
+entry.sml
+main.sml
