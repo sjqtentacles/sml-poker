@@ -59,9 +59,11 @@ struct
   (* ---------------------------------------------------------------- *)
   (* card construction / rendering *)
 
-  fun mkCard (r : int, s : suit) : card =
+  fun checkRank r =
     if r < 2 orelse r > 14 then raise InvalidHand ("rank out of range [2,14]: " ^ Int.toString r)
-    else { rank = r, suit = s }
+    else ()
+
+  fun mkCard (r : int, s : suit) : card = (checkRank r; { rank = r, suit = s })
 
   fun suitToChar Clubs = #"C"
     | suitToChar Diamonds = #"D"
@@ -165,6 +167,7 @@ struct
     case cards of
         [c1, c2, c3, c4, c5] =>
           let
+            val () = List.app (fn c => checkRank (#rank c)) cards
             val firstSuit = #suit c1
             val isFlush =
               #suit c2 = firstSuit andalso #suit c3 = firstSuit

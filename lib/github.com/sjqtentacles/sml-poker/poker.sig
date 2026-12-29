@@ -38,8 +38,10 @@ sig
     | FourOfAKind
     | StraightFlush
 
-  (* Raised by evaluate5/evaluateBest/mkCard on a genuine precondition
-     violation (wrong card count, or rank outside [2,14]). *)
+  (* Raised by evaluate5/evaluateBest on a wrong card count, and by
+     evaluate5/evaluateBest/mkCard/rankToString/cardToString on a rank
+     outside [2,14] (`card` is a plain record, so one can be built without
+     mkCard). *)
   exception InvalidHand of string
 
   (* ---- Card construction / rendering ---- *)
@@ -76,11 +78,13 @@ sig
      category; documented in poker.sml. *)
   val kickersOf : handRank -> int list
 
-  (* Scores exactly 5 cards. Raises InvalidHand if the list length is not 5. *)
+  (* Scores exactly 5 cards. Raises InvalidHand if the list length is not 5
+     or a rank is outside [2,14]. *)
   val evaluate5 : card list -> handRank
 
   (* Scores the best 5-card hand out of 5, 6, or 7 given cards. Raises
-     InvalidHand if the list length is outside [5,7]. *)
+     InvalidHand if the list length is outside [5,7] or a rank is outside
+     [2,14]. *)
   val evaluateBest : card list -> handRank
 
   (* A total order on handRank: GREATER means the first hand wins. *)
