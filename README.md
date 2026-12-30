@@ -138,14 +138,14 @@ examples/
   demo.sml       seeded 3-handed Hold'em showdown + fixed-hand walkthrough
 test/
   harness.sml    shared assertion harness
-  test.sml       94 checks: examples, tie-breaks, exhaustive enumeration, properties
+  test.sml       100 checks: examples, tie-breaks, exhaustive enumeration, properties
   entry.sml / main.sml
 tools/polybuild   Poly/ML build wrapper
 ```
 
 ## Tests
 
-94 deterministic checks, run with `make all-tests` to verify identical output
+100 deterministic checks, run with `make all-tests` to verify identical output
 under both compilers:
 
 - **Card/suit/rank helpers and `fullDeck`** — string round-trips, invalid
@@ -154,7 +154,7 @@ under both compilers:
   example per category (royal flush, 9-high straight flush, the steel-wheel
   straight flush, quads, full house, flush, straight, the rainbow wheel,
   trips, two pair, one pair, high card), plus `InvalidHand` on the wrong
-  card count.
+  card count or a rank outside [2,14].
 - **`compare`/`beats`/`ties`** — category dominance (any straight beats any
   three of a kind even though the wheel's numeric kicker, 5, is smaller than
   the trips' kicker, 8 — a regression check against naive single-number

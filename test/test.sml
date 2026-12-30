@@ -124,6 +124,24 @@ struct
       val () = checkRaises "evaluate5 on 6 cards raises InvalidHand"
                  (fn () => evaluate5 (hand ["2C","3C","4C","5C","6C","7C"]))
 
+      (* `card` is a plain record: ranks can be out of range without mkCard *)
+      fun ofRanks rs =
+        ListPair.map (fn (r, s) => { rank = r, suit = s } : card)
+          (rs, [Clubs, Diamonds, Hearts, Spades, Clubs, Diamonds, Hearts])
+      fun invalid f rs =
+        (ignore (f (ofRanks rs)); false) handle InvalidHand _ => true | _ => false
+      val () = check "evaluate5 on ranks 1..5 raises InvalidHand"
+                 (invalid evaluate5 [1, 2, 3, 4, 5])
+      val () = check "evaluate5 on four rank-1 cards raises InvalidHand"
+                 (invalid evaluate5 [1, 1, 1, 1, 9])
+      val () = check "evaluate5 on ranks ~1, 0, 15 raises InvalidHand"
+                 (List.all (fn r => invalid evaluate5 [2, 3, 4, 6, r]) [~1, 0, 15])
+      val () = check "evaluateBest on an out-of-range rank raises InvalidHand"
+                 (List.all (fn r => invalid evaluateBest [2, 3, 4, 6, 7, 9, r]) [~1, 0, 1, 15]
+                  andalso invalid evaluateBest [15, 3, 4, 6, 7, 9])
+      val () = checkHand "ranks 2 and 14 are in range" (Straight, [5])
+                 (evaluate5 (ofRanks [14, 2, 3, 4, 5]))
+
       (* ---------------------------------------------------------- *)
       val () = section "compare: category dominates rank (regression against naive numeric encodings)"
       (* the wheel's numeric kicker (5) is smaller than three-of-a-kind's (8),
